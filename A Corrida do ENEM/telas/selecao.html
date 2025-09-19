@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Corrida do ENEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/estiloSelecao.css">
+    <link rel="stylesheet" href="/css/responsivoSelecao.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/outros/icone-bolsa.png" />
+</head>
+
+<body>
+    <header class="cabecalho">
+        <a href="/telas/index.html">
+            <img class="logo" src="/images/cenario/logostatic.png" alt="Logo Corrida do Enem">
+        </a>
+    </header>
+
+    <audio id="audio_select" autoplay loop>
+        <source src="/audio/Tela-selecao.mp3" type="audio/mp3">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
+
+    <main class="selecao-de-personagens">
+        <section class="personagens">
+            <h1 class="titulo-selecao">Escolha seu personagem</h1>
+            <ul class="lista-de-personagens">
+
+                <li class="personagem" id="Fidel" data-name="Fidel" data-description="Fidel, o Mago Binário
+                Idade: 27 anos
+                Status Psicológico: “Entre vou compilar minha vida e só mais uma ranqueada..”
+
+                A personificação do equilíbrio instável entre lógica e caos. Passando seus dias diante do monitor, ora invocando linhas de código místicas, ora duelando em arenas digitais, ele caminha entre dois mundos: o da programação e o dos games.
+                Fascinado por culturas antigas, principalmente a nórdica,pode ser considerado um mago moderno, cheio de bugs, mas também de soluções épicas.
+                Programar para Fidel é como enfrentar um monstro de sete cabeças: difícil, mas uma paixão que ele enfrenta com determinação férrea.
+                Seu território preferido? O back-end, onde ele sente que pode desbravar e construir mundos invisíveis, mas fundamentais, que sustentam toda a estrutura.
+
+                Lema: “Compilar é opcional,mas vencer o boss final... não.”">
+                    <img src="/images/personagens/cardFidel.jpg" alt="Personagem Fidel">
+                </li>
+
+
+                <li class="personagem" id="Alice" data-name="Alice" 
+                data-description="Alice, a Tecnomante Fofa
+                Idade: 22
+                Status Psicológico: “Caoticamente Estável”
+
+                Alice é uma jovem de aparência sombria, mas com o coração repleto de cor e carinho. Apaixonada por gatinhos, flores e animes encantados, ela mistura o mundo da fofura com o da magia tecnológica.
+                Mesmo desajeitada em combates físicos e jogos de habilidade, sua determinação nunca vacila.
+                Após anos de incertezas, encontrou na tecnologia sua verdadeira vocação, onde transforma códigos em encantamentos.
+                Seus aliados encontram conforto e brilho em sua presença; já seus inimigos… costumam subestimá-la.
+                Grande erro.
+
+                Lema: “Cute, mas letal.”">
+                    <img src="/images/personagens/cardAlice.jpg" alt="Personagem Alice">
+                </li>
+                
+
+                <li class="personagem" id="Beatriza" data-name="Bia"
+                    data-description="Beatriz Almeida, a Dev Geek em Ascensão
+                    Idade: 24
+                    Status Psicológico: “Mais perto dos 30 ou mais longe dos 18?”
+
+                    Beatriz Almeida é uma desenvolvedora júnior em plena jornada de crescimento, sempre com o IDE aberto e o coração cheio de referências geek.
+                    Quando não está decifrando códigos, se perde em mangás e animes que alimentam sua criatividade.
+                    Curiosa por natureza, encara cada bug como um desafio digno de uma quest épica.
+                    Sua programação está em constante evolução, assim como seu espírito — leve, criativo e cheio de vontade de aprender.
+                    Beatriz progride linha por linha, episódio por episódio, rumo a um futuro construído com lógica, paixão e diversão.
+
+                    Lema: “Codar, sonhar e nunca parar de aprender.”">                    
+                    <img src="/images/personagens/cardBeatriza.jpg" alt="Personagem Beatriz A">
+                </li>
+
+
+                <li class="personagem" id="Carlos" data-name="Carlos"
+                    data-description="Carlos, o Andarilho
+                    Idade: 28
+                    Status Psicológio: “Burnout é só pra rico, o que eu tenho são obrigações”
+
+                    Muito se fala do mestre, aquele que busca o ápice de sua habilidade, porém alguns buscam o caminho do 'quebra-galho'.
+                    Carlos é um desses, que sempre procura absorver um pouco de tudo, ter conhecimento básico em áreas distintas, prestando apoio no que lhe couber.
+                    Um pouco avoado e muitas vezes sem noção de humor, está sempre vagando pelos diferentes círculos de desenvolvimento, absorvendo pedaços de conhecimento aqui e ali para aplicar em seus projetos.
+                    Sempre disposto a acabar o que começou, e com tempo de sobra para desfrutar dos prazeres do ócio.
+
+                    Lema: “Respeite seu ritmo, pois você e o mundo já estão se movendo a 1.670 km/h.”">
+                    <img src="/images/personagens/cardCarlos.jpg" alt="Personagem Carlos">
+                </li>
+
+
+                <li class="personagem" id="Gabriel" data-name="Gabriel"
+                    data-description="Gabriel, o Codebreaker
+                    Idade: 19
+                    Status Psicológico: “Onde está o bug mesmo?”
+
+                    Curioso e imprevisível, Gabriel vive entre linhas de código e sistemas obscuros, sempre em busca de padrões escondidos e falhas discretas.
+                    Sua mente ágil combina lógica afiada com uma intuição quase mágica, tornando-o ideal para navegar por bases de dados labirínticas e arquiteturas complexas.
+                    É um mestre em engenharia reversa e análise de sistemas, preferindo observar silenciosamente antes de intervir com precisão cirúrgica.
+                    Mesmo sendo um lobo solitário nos repositórios da vida, Gabriel carrega uma sabedoria forjada em incontáveis commits, pull requests e madrugadas de debugging.
+                    Sua capacidade de decifrar fluxos de dados e prever comportamentos de sistemas o torna um aliado valioso — embora sua presença seja, muitas vezes,
+                    tão misteriosa quanto seu último push.
+                    No fundo, ele busca compreender a conexão entre algoritmos e decisões humanas. E quem sabe... encontrar um projeto que o faça deixar o terminal aberto por vontade,
+                    e não por obrigação.
+
+                    Lema: “Observe. Quebre. Reescreva.”">
+                    <img src="/images/personagens/cardGabriel.jpg" alt="Personagem Gabriel">
+                </li>
+
+
+                <li class="personagem" id="Debora" data-name="Débora"
+                    data-description="Débora Amanda, a Estudiosa Arcana
+                    Idade: 17 anos
+                    Status Psicológico: “Surtando com códigos!”
+                                    
+                    Com olhos atentos e mochila sempre à mão, Débora Amanda é uma jovem humana determinada, forjada nas batalhas diárias contra provas e simulados.
+                    Sua mente estratégica e natureza nerdola fazem dela uma aliada valiosa em qualquer campanha de conhecimento.
+                    De coração amável e espírito resiliente,  ela adapta-se com facilidade a novos desafios. Nos corredores do colégio,
+                    é vista como uma futura mestra do saber, marchando rumo ao temido ENEM como quem enfrenta um dragão de papel e caneta.
+                    
+                    Lema: “Café na veia, foco na missão, ENEM é só mais um chefão.”">
+                    <img src="/images/personagens/cardDebora.jpg" alt="Personagem Debora">
+                </li>
+
+
+                <li class="personagem" id="Beatrizf" data-name="Beatriz F"
+                    data-description="Beatriz Fernandes, a Estrategista Sombria
+                    Idade: 19 anos
+                    Status Psicológico: “Não me tire do sério!”
+
+                    
+                    Beatriz é uma exploradora de códigos em constante evolução, com um raciocínio tão afiado quanto o mais bem otimizado dos algoritmos. 
+                    Quando não está decifrando bugs, mergulha em universos de livros, jogos e ficções científicas, sempre com uma curiosidade incansável.
+                    Discreta, observadora e criativa, sua mente nunca entra em modo de hibernação.
+                    Transforma conhecimento em poder, moldando o próprio destino 'linha por linha'.
+                    Um espírito resiliente com coração de nerd e alma de cientista do tempo.
+
+                    Lema: “Calma é força. Olhos atentos são armas.”">
+                    <img src="/images/personagens/cardBeatrizf.jpg" alt="Personagem Beatriz F">
+                </li>
+
+
+                <li class="personagem" id="Cesar" data-name="César"
+                    data-description="César, o Matrix Silencioso                 
+                    Idade: 25
+                    Status Psicológico: “Será que desliguei o fogão?”
+
+                    Calmo e tranquilo, César é o tipo de nerd que observa, analisa e só então age.
+                    Seu silêncio esconde uma mente afiada, moldada por anos de quadrinhos e animes repletos de batalhas épicas.
+                    Ele carrega consigo o legado das grandes narrativas e aplica suas estratégias com precisão quase matemática.
+                    No mundo digital, César é um verdadeiro estrategista — resolvendo conflitos com lógica, coragem e serenidade.
+                    Sua força está no pensamento, e sua arma mais letal é o conhecimento.
+
+                    Lema: “Pense. Planeje. Execute.”">
+                    <img src="/images/personagens/cardCesar.jpg" alt="Personagem Carlos">
+                </li>
+
+            </ul>
+        </section>
+
+
+        <section class="personagem-selecionado">
+            <img class="personagem-grande" src="/images/personagens/card-Fidel.gif" alt="Personagem selecionado">
+
+
+            <div class="button-container">
+                <button name="btnStart" class="startbutton" type="submit">
+                    <a href="./jogo.html">
+                        <img src="/images/outros/play.gif" alt="Start">
+                    </a>
+                </button>
+
+                <button id = "btnReset" name="btnReset" class="resetbutton" type="reset">
+                        <img src="/images/outros/reset.gif" alt="Reset">
+                    </a>
+                </button>
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <div class="informacoes-personagem">
+                <h2 class="nome-personagem" id="nome-do-personagem">Fidel</h2>
+                <p class="descricao-personagem" id="descricao-personagem">
+                Fidel, o Mago Binário<br>
+                Idade: 27 anos<br>
+                Status Psicológico: “Entre vou compilar minha vida e só mais uma ranqueada..”<br><br>
+                A personificação do equilíbrio instável entre lógica e caos. Passando seus dias diante do monitor, ora invocando linhas de código místicas, ora duelando em arenas digitais, ele caminha entre dois mundos: o da programação e o dos games.<br>
+                Fascinado por culturas antigas, principalmente a nórdica,pode ser considerado um mago moderno, cheio de bugs, mas também de soluções épicas.<br>
+                Programar para Fidel é como enfrentar um monstro de sete cabeças: difícil, mas uma paixão que ele enfrenta com determinação férrea.<br>
+                Seu território preferido? O back-end, onde ele sente que pode desbravar e construir mundos invisíveis, mas fundamentais, que sustentam toda a estrutura.<br><br>
+
+                Lema: “Compilar é opcional,mas vencer o boss final... não.”
+                </p>
+            </div>
+
+            
+
+        </section>
+                
+    </main>
+
+    <script src="/js/index.js"></script>
+</body>
+
+</html>

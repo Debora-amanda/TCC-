@@ -1,0 +1,529 @@
+/*===========================*/
+/*           GERAL           */
+/*===========================*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'estiloFonte';
+}
+
+@font-face {
+  font-family: 'estiloFonte';
+  src: url("../fontes/estiloFonte.ttf");
+
+}
+
+/*===========================*/
+/*           MODAL           */
+/*===========================*/
+
+.modal {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: none;
+}
+
+.modal.habilitar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal .modal-login {
+  width: 650px;
+  min-height: 400px;
+  max-height: 500px;
+  background-image: url("../images/cenario/cidadeSelecao.png");
+  background-position: top center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 2px 2px 20px #FCCF2F;
+  padding: 50px;
+  border-radius: 30px;
+  display: none;
+  position: relative;
+}
+
+.modal .modal-login .input-jogador {
+  width: 350px;
+  height: 50px;
+  border: solid 3px #199BD9;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 18px;
+  outline: none;
+}
+
+.modal .modal-login .regras {
+  text-align: center;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.modal .modal-game-over, 
+.modal .modal-victory {
+  width: 650px;
+  min-height: 400px;
+  max-height: 500px;
+  background-image: linear-gradient(#199BD9, #e7e7e7);
+  box-shadow: 2px 2px 20px #fb0202;
+  padding: 50px;
+  border-radius: 30px;
+  display: none;
+}
+
+.modal .modal-login.active, 
+.modal .modal-game-over.active, 
+.modal .modal-victory.active,
+.modal .modal-ranking.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fade-up 1s forwards;
+}
+
+.modal .modal-game-over .img-game-over, 
+.modal .modal-victory .img-victory {
+  width: 300px;
+}
+
+.modal .modal-game-over .wrapper-btn, 
+.modal .modal-victory .wrapper-btn, 
+.modal .modal-ranking .wrapper-btn {
+  display: flex;
+  gap: 30px;
+}
+
+.modal .modal-ranking {
+  width: 650px;
+  min-height: 400px;
+  max-height: 500px;
+  background-image: linear-gradient(#199BD9, #e2e2e2);
+  border-radius: 30px;
+  padding: 50px 20px;
+  display: none;
+}
+
+.modal .modal-ranking .wrapper-tabela {
+  width: 100%;
+  max-height: 300px;
+  overflow-y: scroll;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.modal .modal-ranking .wrapper-tabela::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal .modal-ranking .wrapper-tabela::-webkit-scrollbar-thumb {
+  background: #199BD9;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  border-radius: 5px;
+}
+
+.modal .modal-ranking .wrapper-tabela::-webkit-scrollbar-track {
+  background-color: rgba(255, 255, 255, 0.194);
+  border-radius: 5px;
+}
+
+.modal .modal-ranking .wrapper-tabela .tabela {
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  -webkit-text-stroke: 2px black;
+}
+
+.modal .modal-ranking .wrapper-tabela .tabela .coluna {
+  padding: 5px;
+}
+
+.modal .modal-ranking .regras {
+  font-family: sans-serif;
+  color: white;
+  font-size: 14px;
+  width: 500px;
+}
+
+.modal .btn-modal {
+  background: none;
+  border: none;
+  width: 350px;
+  height: 70px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-content: flex-end;
+  background-color: #bd827c;
+  text-transform: uppercase;
+  padding: 15px;
+  margin: 30px 0px;
+  font-size: 34px;
+  font-weight: 600;
+  color: #fff;
+  transition: 1s;
+}
+
+.modal .btn-red-tr:not(:disabled) {
+  cursor: pointer;
+  background-color: #E62319;
+}
+
+.modal .btn-red-tr:not(:disabled)::before {
+  position: absolute;
+  content: "";
+  border-top: 5px solid #e93930;
+  border-left: 5px solid #e93930;
+  border-right: 5px solid #cf2017;
+  border-bottom: 5px solid #cf2017;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  transition: 0.5s;
+}
+
+.modal .btn-red-tr:not(:disabled):hover {
+  box-shadow: 7px 7px #8a150f, -7px -7px #f07b75;
+}
+
+.modal .btn-red-tr:not(:disabled):hover::before {
+  border: 0px;
+}
+
+.modal .btn-ranking,
+.modal .btn-reiniciar,
+.modal .btn-zerar {
+  width: 200px;
+  height: 50px;
+  font-size: 25px;
+}
+
+.modal .titulo {
+  font-size: 36px;
+  text-align: center;
+  margin: 20px 0px;
+  -webkit-text-stroke: 3px black;
+}
+
+.modal .img-personagem {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100px;
+}
+
+/*===========================*/
+/*          CENARIO          */
+/*===========================*/
+
+.cenario {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.img-cenario {
+  position: absolute;
+  top: -98px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -10;
+}
+
+.cenario.start .img-borracha {
+  animation: mover-elementos 5.5s infinite linear 10s;
+}
+
+.cenario.start .img-borracha2 {
+  animation: mover-elementos 5.5s infinite linear 25s;
+}
+
+.cenario.start .img-borracha3 {
+  animation: mover-elementos 5.5s infinite linear 40s;
+}
+
+.cenario.start .img-caneta {
+  animation: mover-elementos 3s infinite linear 15s;
+}
+
+.cenario.start .img-caneta2 {
+  animation: mover-elementos 4.5s infinite linear 30s;
+}
+
+.cenario .header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cenario .header .wrapper-topo {
+  width: 750px;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: white;
+  border: solid 4px #199BD9;
+  box-shadow: 3px 3px #FCCF2F, 1px 0 0.4em #060606;
+  opacity: 80%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 30px;
+  position: relative;
+}
+
+.cenario .header .wrapper-topo .coluna {
+  display: block;
+  text-align: center;
+}
+
+.cenario .header .wrapper-topo .coluna .titulo {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #199BD9;
+  margin-bottom: 10px;
+}
+
+.cenario .header .wrapper-topo .coluna-nome-jogador {
+  width: 260px;
+}
+
+.cenario .header .wrapper-topo .img-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  width: 25%;
+  margin: 0 auto;
+}
+
+.cenario .header .wrapper-topo .placar {
+  display: flex;
+  gap: 10px;
+}
+
+.cenario .sleep {
+  width: 100%;
+  max-width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  display: none;
+  z-index: 4;
+}
+
+.cenario .sleep.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  animation: fade-up .5s forwards;
+}
+
+.cenario .sleep .contagem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 250px;
+  background-color: white;
+  border-radius: 50%;
+  border: solid 8px #E62319;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+  font-size: 80px;
+  padding-top: 30px;
+  margin-top: 2%;
+  animation: pulsar 1s infinite;
+}
+
+.cenario .sleep .wrapper-regras {
+  width: 150px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.7);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 2%;
+  gap: 5px;
+  padding: 10px;
+}
+
+.cenario .sleep .wrapper-regras .bloco-regras {
+  display: grid;
+  grid-template-rows: auto;
+  gap: 10px;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  background-color: #f2f2f2;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.cenario .img-personagem {
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  bottom: 1px;
+  margin-left: 50px;
+  z-index: 10;
+}
+
+.cenario .imgLixo {
+  position: absolute;
+  right: -80px;
+  bottom: 20px;
+  width: 65px;
+  z-index: 4;
+}
+
+.cenario .img-cachorro {
+  position: absolute;
+  bottom: -10px;
+  right: -130px;
+  height: 100px;
+  width: 129px;
+  z-index: 4;
+}
+
+.cenario .img-borracha {
+  position: absolute;
+  bottom: 170px;
+  right: -250px;
+  z-index: 4;
+}
+
+.cenario .img-caneta {
+  position: absolute;
+  bottom: 250px;
+  right: -200px;
+  z-index: 4;
+}
+
+.cenario .pular {
+  animation: pulo-personagem 1s linear;
+}
+
+/*===========================*/
+/*            PISO           */
+/*===========================*/
+
+.img-estrada {
+  position: absolute;
+  width: 100%;
+  bottom: 34px;
+  z-index: -10;
+}
+
+.img-calcada-1 {
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  z-index: 2;
+}
+
+.img-calcada-2 {
+  position: absolute;
+  width: 100%;
+  bottom: 160px;
+  z-index: 2;
+}
+
+#imgEstrada1, #imgCalcada1a, #imgCalcada2a {
+  left: 0;
+}
+
+#imgEstrada2, #imgCalcada1b, #imgCalcada2b {
+  left: 100%;
+}
+
+/*===========================*/
+/*          CORES            */
+/*===========================*/
+
+.azul {
+  color: #199BD9;
+}
+
+.amarelo {
+  color: #FCCF2F;
+}
+
+.verde {
+  color: #44AF35;
+}
+
+.vermelho {
+  color: #E62319;
+}
+
+/*--------- ANIMAÇÕES ----------*/
+
+/*--------- ELEMENTOS ----------*/
+
+@keyframes mover-elementos {
+  from {
+    right: -130px;
+  }
+  to {
+    right: 100%;
+  }
+}
+
+/*--------- PERSONAGEM ---------*/
+
+@keyframes pulo-personagem {
+  0% {
+    bottom: 0;
+  }
+  30% {
+    bottom: 200px;
+  }
+  90% {
+    bottom: 200px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+
+/*---------- CENARIO -----------*/
+
+@keyframes fade-up {
+  from {
+    transform: translate(0px, -200px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulsar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.9);
+  }
+}
